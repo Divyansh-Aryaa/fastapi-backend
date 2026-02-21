@@ -11,11 +11,11 @@ if env_db_url:
 else:
 	# Build the URL from components and percent-encode the password so special chars (like @)
 	# don't break the URL parsing. Example: password 'admin123@@' -> 'admin123%40%40'
-	DB_USER = os.getenv("DB_USER", "divyansharya")
-	DB_PASSWORD = os.getenv("DB_PASSWORD", "admin123@@")
+	DB_USER = os.getenv("DB_USER", "yourUsername")
+	DB_PASSWORD = os.getenv("DB_PASSWORD", "yourDBpassword")
 	DB_HOST = os.getenv("DB_HOST", "localhost")
 	DB_PORT = os.getenv("DB_PORT", "5432")
-	DB_NAME = os.getenv("DB_NAME", "mondal")
+	DB_NAME = os.getenv("DB_NAME", "yourDBname")
 
 	safe_password = quote_plus(DB_PASSWORD)
 	db_url = f"postgresql+psycopg2://{DB_USER}:{safe_password}@{DB_HOST}:{DB_PORT}/{DB_NAME}"
